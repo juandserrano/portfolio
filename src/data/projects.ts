@@ -47,11 +47,4 @@ export const OTHER_PROJECTS: Project[] = [
     github: "https://github.com/juandserrano/serra-music-app",
     tags: [TAGS.REACT, TAGS.SASS],
   },
-  {
-    title: "Weather",
-    description: "Search a city to see its current temperature and conditions.",
-    link: "https://weather.juanserrano.net/",
-    github: "https://github.com/juandserrano/weatherapp_pwa",
-    tags: [TAGS.REACT, TAGS.PWA, TAGS.OPENWEATHERMAP],
-  },
 ];

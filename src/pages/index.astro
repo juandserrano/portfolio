@@ -63,7 +63,7 @@ const hasCV = existsSync("public/cv/juan-serrano-cv.pdf");
         </span>
       </p>
 
-      <div class="flex gap-3 md:gap-4 mt-8 flex-wrap">
+      <div class="flex gap-2 md:gap-4 mt-8 flex-wrap">
         {
           hasCV && (
             <SocialPill href="/cv/juan-serrano-cv.pdf" download="juan-serrano-cv.pdf" primary>
@@ -79,9 +79,8 @@ const hasCV = existsSync("public/cv/juan-serrano-cv.pdf");
           <GitHubIcon class="size-4 md:size-6" aria-hidden="true" />
           GitHub
         </SocialPill>
-        <SocialPill href="mailto:juandserrano@gmail.com">
+        <SocialPill href="mailto:juandserrano@gmail.com" label="Email">
           <MailIcon class="size-4 md:size-6" aria-hidden="true" />
-          juandserrano@gmail.com
         </SocialPill>
       </div>
     </SectionContainer>
