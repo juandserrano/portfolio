@@ -1,6 +1,7 @@
 ---
 import GitHub from "./icons/GitHub.astro";
 import API from "./icons/API.astro";
+import Code from "./icons/Code.astro";
 import React from "./icons/React.astro";
 import LinkButton from "./LinkButton.astro";
 
@@ -25,15 +26,36 @@ const TAGS = {
     class: "bg-[#003159] text-white",
     icon: React,
   },
+  NODE: {
+    name: "Node.js",
+    class: "bg-[#215732] text-white",
+    icon: Code,
+  },
+  EXPRESS: {
+    name: "Express",
+    class: "bg-black text-white",
+    icon: Code,
+  },
+  WEBSOCKETS: {
+    name: "WebSockets",
+    class: "bg-black text-white",
+    icon: Code,
+  },
+  D3: {
+    name: "D3.js",
+    class: "bg-[#8a3b12] text-white",
+    icon: Code,
+  },
 };
 const PROJECTS = [
   {
     title: "Telemetry",
-    description: "Monitoring dashboard sample",
+    description:
+      "Live dashboard for simulated CPU, RAM, power and temperature readings. A Node.js server uses Express to serve the front end and, on the same port, WebSockets to broadcast a new sample to every connected client every 5 seconds. The vanilla JavaScript client keeps the latest 50 samples and charts them with D3.js.",
     link: "https://telemetry.juanserrano.net/",
     github: "https://github.com/juandserrano/telemetry",
     image: "/projects/telemetry_thumb.png",
-    tags: [TAGS.REACT],
+    tags: [TAGS.NODE, TAGS.EXPRESS, TAGS.WEBSOCKETS, TAGS.D3],
   },
   {
     title: "SweetStays",
@@ -70,7 +92,7 @@ const PROJECTS = [
           {title}
         </h3>
         <p class="text-lg mb-4 text-pretty">{description}</p>
-        <ul class="flex gap-x-2 flex-row mb-2">
+        <ul class="flex flex-wrap gap-2 flex-row mb-2">
           {tags.map((tag) => (
             <li>
               <span
