@@ -8,6 +8,7 @@ import AboutMe from "@/components/AboutMe.astro";
 import Badge from "@/components/Badge.astro";
 import Briefcase from "@/components/icons/Briefcase.astro";
 import CodeIcon from "@/components/icons/Code.astro";
+import Education from "@/components/Education.astro";
 import Experience from "@/components/Experience.astro";
 import GitHubIcon from "@/components/icons/GitHub.astro";
 import LinkedInIcon from "@/components/icons/LinkedIn.astro";
@@ -15,6 +16,8 @@ import MailIcon from "@/components/icons/Mail.astro";
 import ProfileCheck from "@/components/icons/ProfileCheck.astro";
 import Projects from "@/components/Projects.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import Skills from "@/components/Skills.astro";
 import SocialPill from "@/components/SocialPill.astro";
 
 // Checked at build time, so the button never links to a missing file.
@@ -26,81 +29,100 @@ const hasCV = existsSync("public/cv/juan-serrano-cv.pdf");
   description="Backend Software Engineer | Go & Python | Distributed Systems. 3+ years building and maintaining microservices and APIs. Based in Valencia, Spain."
 >
   <main class="px-4">
-    <SectionContainer id="contacto" class="py-44 pb-32">
-      <img class="rounded-full size-12 mb-4" src="/juan.jpg" alt="juan photo" />
-      <h1
-        class="text-gray-900 dark:text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10"
-      >
-        Hey, I'm Juan <a
+    <SectionContainer id="contacto" class="pt-12 md:pt-16 !pb-20">
+      <div class="flex flex-wrap items-center gap-4 mb-4">
+        <img
+          class="rounded-full size-12"
+          src="/me-avatar.webp"
+          width="96"
+          height="96"
+          alt="Portrait of Juan Diego Serrano"
+        />
+        <a
           href="https://linkedin.com/in/juandserrano"
           target="_blank"
-          rel="noopener"
-          class="flex justify-center items-center hover:scale-105 transition"
+          rel="noopener noreferrer"
+          class="rounded-full hover:scale-105 transition"
         >
-          <Badge>Ready to work!</Badge>
+          <Badge>Open to backend roles</Badge>
         </a>
+      </div>
+      <h1
+        class="text-gray-900 dark:text-white text-3xl md:text-4xl lg:text-5xl font-bold text-balance pb-4 lg:pb-6"
+      >
+        Juan Diego Serrano
       </h1>
-      <h2
+      <p
         class="text-xl lg:text-2xl text-balance max-w-[700px] text-black dark:text-white"
       >
         <span class="block text-yellow-800 dark:text-yellow-200">
-          Backend Software Engineer | Go & Python | Distributed Systems
+          Backend Software Engineer | <span class="whitespace-nowrap">Go & Python</span> | <span class="whitespace-nowrap">Distributed Systems</span>
         </span>
         <span class="block mt-2">
           3+ years building and maintaining microservices and APIs. Based in Valencia, Spain.
         </span>
-      </h2>
+      </p>
 
-      <nav class="flex gap-4 mt-8 flex-wrap">
-        <SocialPill href="https://linkedin.com/in/juandserrano">
-          <LinkedInIcon class="size-4 md:size-6" />
-          LinkedIn
-        </SocialPill>
-        <SocialPill href="https://github.com/juandserrano">
-          <GitHubIcon class="size-4 md:size-6" />
-          GitHub
-        </SocialPill>
-        <SocialPill href="mailto:juandserrano@gmail.com">
-          <MailIcon class="size-4 md:size-6" />
-          juandserrano@gmail.com
-        </SocialPill>
+      <div class="flex gap-3 md:gap-4 mt-8 flex-wrap">
         {
           hasCV && (
-            <SocialPill href="/cv/juan-serrano-cv.pdf" download="juan-serrano-cv.pdf">
+            <SocialPill href="/cv/juan-serrano-cv.pdf" download="juan-serrano-cv.pdf" primary>
               Download CV
             </SocialPill>
           )
         }
-      </nav>
+        <SocialPill href="https://linkedin.com/in/juandserrano">
+          <LinkedInIcon class="size-4 md:size-6" aria-hidden="true" />
+          LinkedIn
+        </SocialPill>
+        <SocialPill href="https://github.com/juandserrano">
+          <GitHubIcon class="size-4 md:size-6" aria-hidden="true" />
+          GitHub
+        </SocialPill>
+        <SocialPill href="mailto:juandserrano@gmail.com">
+          <MailIcon class="size-4 md:size-6" aria-hidden="true" />
+          juandserrano@gmail.com
+        </SocialPill>
+      </div>
     </SectionContainer>
 
     <SectionContainer id="experiencia">
-      <h2
-        class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
-      >
-        <Briefcase class="size-7" />
+      <SectionHeading>
+        <Briefcase class="size-7 shrink-0" aria-hidden="true" />
         Work experience
-      </h2>
+      </SectionHeading>
       <Experience />
     </SectionContainer>
 
     <SectionContainer id="proyectos">
-      <h2
-        class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
-      >
-        <CodeIcon class="size-7" />
+      <SectionHeading>
+        <CodeIcon class="size-7 shrink-0" aria-hidden="true" />
         Side Projects
-      </h2>
+      </SectionHeading>
       <Projects />
     </SectionContainer>
 
+    <SectionContainer id="skills">
+      <SectionHeading>
+        <CodeIcon class="size-7 shrink-0" aria-hidden="true" />
+        Skills
+      </SectionHeading>
+      <Skills />
+    </SectionContainer>
+
+    <SectionContainer id="education">
+      <SectionHeading>
+        <ProfileCheck class="size-7 shrink-0" aria-hidden="true" />
+        Education & Certifications
+      </SectionHeading>
+      <Education />
+    </SectionContainer>
+
     <SectionContainer id="sobre-mi">
-      <h2
-        class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
-      >
-        <ProfileCheck class="size-7" />
+      <SectionHeading>
+        <ProfileCheck class="size-7 shrink-0" aria-hidden="true" />
         About Me
-      </h2>
+      </SectionHeading>
       <AboutMe />
     </SectionContainer>
   </main>

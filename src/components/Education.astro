@@ -1,0 +1,25 @@
+---
+// Taken from public/cv/juan-serrano-cv.pdf.
+const EDUCATION = [
+  { title: "Computer Programmer", detail: "Algonquin College, Canada", year: "2022" },
+  { title: "M.Sc. Logistics Engineering", detail: "Universität Duisburg-Essen, Germany", year: "2012" },
+  { title: "B.Sc. Industrial Engineering", detail: "Universidad Javeriana, Colombia", year: "2009" },
+  { title: "Microsoft Certified: Azure Fundamentals (AZ-900)", year: "2021" },
+  { title: "IBM coursework", detail: "Machine Learning with Python; Python for Data Science and AI; Databases and SQL for Data Science", year: "2021" },
+  { title: "Lean Six Sigma Yellow Belt", year: "2019" },
+]
+---
+
+<ul class="space-y-3">
+  {
+    EDUCATION.map(({ title, detail, year }) => (
+      <li class="flex gap-x-4">
+        <span class="w-10 shrink-0 text-sm leading-6 text-sky-800 dark:text-sky-200/80">{year}</span>
+        <p class="text-pretty">
+          <span class="font-semibold">{title}</span>
+          {detail && <span class="block text-sm text-gray-600 dark:text-gray-400">{detail}</span>}
+        </p>
+      </li>
+    ))
+  }
+</ul>

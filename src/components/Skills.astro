@@ -1,0 +1,22 @@
+---
+// Taken from public/cv/juan-serrano-cv.pdf.
+const SKILLS = [
+  ["Languages", "Python, Go, SQL, Java"],
+  ["Backend & distributed systems", "Microservices, REST APIs, Kafka, Elasticsearch / Elastic Stack, NETCONF/YANG"],
+  ["Databases", "PostgreSQL, MySQL"],
+  ["Testing & automation", "pytest, API and integration testing, CI testing, Jenkins, Ansible"],
+  ["Platforms", "Linux, Docker, AWS (S3 and VMs, personal projects), Azure Fundamentals (AZ-900)"],
+  ["Additional technologies", "Node.js, React, HTML/CSS"],
+]
+---
+
+<dl class="grid gap-x-6 gap-y-1 md:gap-y-3 md:grid-cols-[14rem_1fr]">
+  {
+    SKILLS.map(([category, items]) => (
+      <>
+        <dt class="font-semibold text-yellow-800 dark:text-yellow-200">{category}</dt>
+        <dd class="mb-3 md:mb-0 text-pretty">{items}</dd>
+      </>
+    ))
+  }
+</dl>

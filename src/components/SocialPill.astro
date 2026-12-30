@@ -1,15 +1,25 @@
+---
+interface Props {
+  href: string;
+  primary?: boolean;
+  download?: string;
+}
+
+const { href, primary = false, download } = Astro.props
+const variant = primary
+  ? "font-semibold bg-yellow-800 text-white border-yellow-800 hover:bg-yellow-900 dark:bg-yellow-200 dark:text-neutral-950 dark:border-yellow-200 dark:hover:bg-yellow-100"
+  : "bg-white/5 dark:border-white/10 border-gray-300 hover:bg-white/10"
+---
+
 <a
-  class={`
-  bg-white/5 
-    border dark:border-white/10 border-gray-300 rounded-full
-    flex justify-center items-center gap-x-2
-    py-1 px-2 md:py-2 md:px-4
+  href={href}
+  download={download}
+  class={`border rounded-full
+    inline-flex justify-center items-center gap-x-2
+    py-1 px-3 md:py-2 md:px-4
     text-xs md:text-base
-    text-black/70 dark:text-white
     transition
-    hover:scale-110 hover:bg-white/10
-  `}
-  {...Astro.props}
+    hover:scale-110 ${variant}`}
   target="_blank"
   rel="noopener noreferrer"
 >

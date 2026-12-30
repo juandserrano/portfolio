@@ -1,0 +1,28 @@
+---
+import type { Tag } from "@/data/tags";
+import Code from "./icons/Code.astro";
+import Tailwind from "./icons/Tailwind.astro";
+
+interface Props {
+  tags: Tag[];
+}
+
+const { tags } = Astro.props;
+const ICONS = { code: Code, tailwind: Tailwind };
+---
+
+<ul class="flex flex-wrap gap-2">
+  {
+    tags.map((tag) => {
+      const Icon = ICONS[tag.icon];
+      return (
+        <li
+          class={`flex items-center gap-x-2 rounded-full border border-white/10 text-xs py-1 px-2 ${tag.class}`}
+        >
+          <Icon class="size-4" aria-hidden="true" />
+          {tag.name}
+        </li>
+      );
+    })
+  }
+</ul>
