@@ -1,4 +1,7 @@
 ---
+// @ts-expect-error The project ships no Node type definitions.
+import { existsSync } from "node:fs";
+
 import Layout from "@/layouts/Layout.astro";
 
 import AboutMe from "@/components/AboutMe.astro";
@@ -13,14 +16,17 @@ import ProfileCheck from "@/components/icons/ProfileCheck.astro";
 import Projects from "@/components/Projects.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import SocialPill from "@/components/SocialPill.astro";
+
+// Checked at build time, so the button never links to a missing file.
+const hasCV = existsSync("public/cv/juan-serrano-cv.pdf");
 ---
 
 <Layout
-  title="Juan Diego Serrano - Full Stack"
-  description="Full Stack developer."
+  title="Juan Diego Serrano - Backend Software Engineer"
+  description="Backend Software Engineer | Go & Python | Distributed Systems. 3+ years building and maintaining microservices and APIs. Based in Valencia, Spain."
 >
   <main class="px-4">
-    <SectionContainer class="py-44 pb-32">
+    <SectionContainer id="contacto" class="py-44 pb-32">
       <img class="rounded-full size-12 mb-4" src="/juan.jpg" alt="juan photo" />
       <h1
         class="text-gray-900 dark:text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10"
@@ -37,17 +43,12 @@ import SocialPill from "@/components/SocialPill.astro";
       <h2
         class="text-xl lg:text-2xl text-balance max-w-[700px] text-black dark:text-white"
       >
-        <span>3+ years of experience.</span><span
-          class="text-yellow-800 dark:text-yellow-200"
-        >
-          Full Stack developer.</span
-        >
-        <span class="text-red-800 dark:text-red-200">
-          Based in Valencia, Spain.</span
-        >
-        <span class="text-sky-800 dark:text-sky-200"
-          >Specialized in Go microservices and API's.</span
-        >
+        <span class="block text-yellow-800 dark:text-yellow-200">
+          Backend Software Engineer | Go & Python | Distributed Systems
+        </span>
+        <span class="block mt-2">
+          3+ years building and maintaining microservices and APIs. Based in Valencia, Spain.
+        </span>
       </h2>
 
       <nav class="flex gap-4 mt-8 flex-wrap">
@@ -63,6 +64,13 @@ import SocialPill from "@/components/SocialPill.astro";
           <MailIcon class="size-4 md:size-6" />
           juandserrano@gmail.com
         </SocialPill>
+        {
+          hasCV && (
+            <SocialPill href="/cv/juan-serrano-cv.pdf" download="juan-serrano-cv.pdf">
+              Download CV
+            </SocialPill>
+          )
+        }
       </nav>
     </SectionContainer>
 
@@ -81,7 +89,7 @@ import SocialPill from "@/components/SocialPill.astro";
         class="text-3xl font-semibold mb-6 flex gap-x-3 items-center text-black/80 dark:text-white/80"
       >
         <CodeIcon class="size-7" />
-        Frontend Side Projects
+        Side Projects
       </h2>
       <Projects />
     </SectionContainer>
