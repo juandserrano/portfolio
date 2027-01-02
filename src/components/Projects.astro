@@ -11,35 +11,51 @@ const DIAGRAMS = { telemetry: TelemetryDiagram };
 
 <div class="flex flex-col gap-y-16">
   {
-    FEATURED_PROJECTS.map(({ title, description, image, diagram, tags, link, github }) => {
+    FEATURED_PROJECTS.map(({ title, date, description, compact, image, diagram, tags, link, github }) => {
       const Diagram = diagram && DIAGRAMS[diagram];
       return (
         <article>
-          <h3 class="text-2xl font-semibold text-yellow-800 dark:text-yellow-200 mb-2">
+          {date && <p class="mb-1 text-sm text-sky-800 dark:text-sky-200/80">{date}</p>}
+          <h3 class:list={["font-semibold text-yellow-800 dark:text-yellow-200 mb-2", compact ? "text-xl" : "text-2xl"]}>
             {title}
           </h3>
-          <p class="text-lg mb-4 text-pretty">{description}</p>
+          <p class:list={["mb-4 text-pretty", !compact && "text-lg"]}>{description}</p>
           <TagList tags={tags} />
-          {Diagram && <Diagram />}
-          <img
-            loading="lazy"
-            decoding="async"
-            class="w-full max-w-md h-auto rounded shadow-2xl shadow-white/10"
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={image.alt}
-          />
-          <div class="flex flex-wrap gap-4 mt-4">
-            <LinkButton href={github} label={`View source: ${title} on GitHub`}>
-              <GitHub class="size-6" aria-hidden="true" />
-              View source
-            </LinkButton>
-            <LinkButton href={link} label={`Go to website: ${title}`}>
-              <ExternalIcon class="size-6" />
-              Go to website
-            </LinkButton>
-          </div>
+          {(Diagram || image) && (
+            <details class="mt-4">
+              <summary class="w-fit cursor-pointer rounded py-1 text-sm font-medium underline underline-offset-4 hover:text-yellow-800 dark:hover:text-yellow-200">
+                {title} architecture and screenshot
+              </summary>
+              {Diagram && <Diagram />}
+              {image && (
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full max-w-md h-auto rounded shadow-2xl shadow-white/10"
+                  src={image.src}
+                  width={image.width}
+                  height={image.height}
+                  alt={image.alt}
+                />
+              )}
+            </details>
+          )}
+          {(github || link) && (
+            <div class="flex flex-wrap gap-4 mt-4">
+              {github && (
+                <LinkButton href={github} label={`View source: ${title} on GitHub`}>
+                  <GitHub class="size-6" aria-hidden="true" />
+                  View source
+                </LinkButton>
+              )}
+              {link && (
+                <LinkButton href={link} label={`Go to website: ${title}`}>
+                  <ExternalIcon class="size-6" />
+                  Go to website
+                </LinkButton>
+              )}
+            </div>
+          )}
         </article>
       );
     })
